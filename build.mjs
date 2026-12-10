@@ -78,7 +78,7 @@ const COMPONENTS = [
     tokens: ['shadow-elevated', 'color-primary', 'color-primary-foreground', 'color-range-bg', 'color-range-text', 'color-border-control', 'color-text-disabled', 'radius-md', 'radius-xs', 'spacing-control', 'duration-base', 'duration-fast'] },
   { id: 'selection', name: 'Selection', note: '36px rows', rules: ['Checked controls are ink, not red.', 'The whole 36px row is the target, not just the box.', 'The switch thumb moves with ease-in-out over 150ms.'],
     tokens: ['color-primary', 'color-primary-foreground', 'color-border-control', 'color-switch-off', 'color-switch-thumb', 'radius-sm', 'radius-full', 'ease-in-out', 'duration-fast'] },
-  { id: 'tags', name: 'Tags and alerts', note: 'Status always has a word', rules: ['Colour never carries status alone. Every tag has a word, and status tags have a dot.', 'Alerts have a title, one sentence on what happened, and one action.', 'Gold is warning. Red is error.'],
+  { id: 'tags', name: 'Tags and alerts', note: 'Status always has a word', rules: ['Colour never carries status alone. Every tag has a word, and status tags have a dot.', 'Alerts have a title, one sentence on what happened, and at most one action.', 'Gold is warning. Red is error.'],
     tokens: ['color-success', 'color-success-bg', 'color-success-dot', 'color-warning', 'color-warning-bg', 'color-warning-border', 'color-warning-dot', 'color-danger', 'color-danger-bg', 'color-danger-border', 'color-danger-dot', 'color-inverse', 'color-inverse-foreground', 'radius-xs'] },
   { id: 'tabs', name: 'Tabs', note: 'Underline · segmented', rules: ['Underline tabs switch views of the same data. The segmented control switches a setting.', 'The active tab is ink with a 2px underline. Tab content changes instantly.'],
     tokens: ['color-primary', 'color-text-muted', 'color-border', 'color-secondary', 'radius-md', 'radius-sm', 'spacing-control', 'spacing-control-sm'] },
@@ -96,7 +96,7 @@ const COMPONENTS = [
     tokens: ['shadow-elevated', 'color-bg', 'color-text-secondary', 'color-inverse', 'color-inverse-foreground', 'radius-md', 'radius-sm', 'spacing-4', 'text-caption', 'duration-base', 'duration-fast'] },
 ];
 const PATTERNS = [
-  { id: 'filters', name: 'Table filters', note: 'Property · operator · value', rules: ['Each part of a chip is its own button: change the property, the operator or the values, or remove it.', 'Counts show matches before you pick, so a value with 0 is not a dead end.'], tokens: ['color-surface', 'color-border-control', 'color-border', 'text-control-sm', 'radius-sm'] },
+  { id: 'filters', name: 'Table filters', note: 'Property · operator · value', rules: ['Use this bar directly above any table or list that can be filtered. Do not put a row of labelled select fields above a table: selects are for forms.', 'With no filter set, the bar shows only the Filter button. Each active filter adds one chip, and Clear filters shows once there is at least one.', 'Each part of a chip is its own button: change the property, the operator or the values, or remove it.', 'Counts show matches before you pick, so a value with 0 is not a dead end.'], tokens: ['color-surface', 'color-border-control', 'color-border', 'text-control-sm', 'radius-sm'] },
   { id: 'breadcrumbs', name: 'Breadcrumbs', note: '14px · 28 tall hit area', rules: ['Middle levels fold into a menu on narrow screens.', 'The last crumb is the page, not a link.'], tokens: ['color-text-muted', 'color-foreground', 'text-body-sm', 'icon-size-sm'] },
   { id: 'empty', name: 'Empty state and loading', note: 'Inside the table frame', rules: ['The real header stays put while rows load, so nothing jumps.', 'Show the skeleton only after 300ms, and keep it at least 500ms once shown.', 'An empty state says why it is empty and offers the way out.'], tokens: ['color-skeleton', 'color-secondary', 'color-text-muted', 'radius-md'] },
   { id: 'upload', name: 'File upload', note: 'Uploading · done · error', rules: ['Each file is its own row with its own state.', 'An error row says what was wrong with that file and what to upload instead.'], tokens: ['color-progress', 'color-secondary', 'color-danger-bg', 'color-danger-border', 'color-danger', 'radius-sm'] },
@@ -299,7 +299,8 @@ const DEMOS = {
     <div><div class="demo-label">Switch</div><label class="w-choice"><button type="button" class="w-switch" role="switch" aria-checked="true" id="s1"></button>Auto-approve</label><label class="w-choice"><button type="button" class="w-switch" role="switch" aria-checked="false" id="s2"></button>Sync nightly</label></div></div>`,
   tags: `<div class="stack"><div class="row"><span class="w-tag w-tag--plain">Draft</span><span class="w-tag w-tag--success">Approved</span><span class="w-tag w-tag--warning">Pending</span><span class="w-tag w-tag--danger">Past due</span><span class="w-tag w-tag--inverse">New</span></div>
     <div class="w-alert">${icon('warning', 18)}<div><b>Sage sync is behind</b><p>Bills from the last 2 hours may not show yet. They’ll appear after the next sync.</p></div><a href="#components">View sync details</a></div>
-    <div class="w-alert w-alert--danger">${icon('error', 18)}<div><b>3 bills couldn’t be approved</b><p>No approver is set for these stores. Add one, then try again.</p></div><a href="#components">Add approvers</a></div></div>`,
+    <div class="w-alert w-alert--danger">${icon('error', 18)}<div><b>3 bills couldn’t be approved</b><p>No approver is set for these stores. Add one, then try again.</p></div><a href="#components">Add approvers</a></div>
+    <div class="w-alert">${icon('warning', 18)}<div><b>Payments run at 5 PM</b><p>Bills approved after that go in tomorrow’s run.</p></div></div></div>`,
   tabs: `<div class="stack"><div class="w-tabs" role="tablist" data-group="aria-selected"><button type="button" role="tab" class="w-tab" aria-selected="true">All bills <span class="w-count">128</span></button><button type="button" role="tab" class="w-tab" aria-selected="false">Needs approval</button><button type="button" role="tab" class="w-tab" aria-selected="false">Past due</button><button type="button" role="tab" class="w-tab" aria-selected="false">Paid</button></div>
     <div><div class="w-seg" role="group" aria-label="Range" data-group="aria-pressed"><button type="button" aria-pressed="true">Day</button><button type="button" aria-pressed="false">Week</button><button type="button" aria-pressed="false">Month</button></div></div></div>`,
   cards: `<div class="cols">
@@ -363,7 +364,7 @@ const BEHAVIOR = {
   menu: 'Listen for `action` on the `ui-menu`; `event.detail.value` is the item chosen. Mark a destructive item with `data-variant="destructive"` and keep it last, below a separator.',
   popover: 'The tooltip names an icon-only button, so that button still needs its own `aria-label`.',
   table: 'Wrap the table in `.w-tablewrap` so it scrolls sideways inside its own frame on a phone.',
-  filters: 'Each button in a chip opens its own menu. The example does not include those menus.',
+  filters: 'Each button in a chip opens its own menu, and the Filter button opens a menu of properties to add. Build them with the UI SDK menu from components.md, with a count beside each value. The example does not include those menus.',
   upload: 'Update the `<progress>` value as the file uploads, then swap the percent for the file size.',
 };
 const SITE = (process.env.SITE_URL || 'https://design.wksusa.app').replace(/\/$/, '');
@@ -386,9 +387,11 @@ const UI_SDK_MD = `## UI SDK with the WKS theme
 
 Only for projects with no component setup of their own. The sections below marked "Built with UI SDK" use it.
 
-- Pin \`@ui-sdk/web\` to exactly ${UI_SDK}. Read ${CDN}/docs/components.md for every component's composition, attributes and events. This file only adds the WKS look, variants and rules.
-- Load four stylesheets in this order: tokens.css, components.css, UI SDK's \`browser/web.css\`, then ui-sdk-theme.css. Load one module script, \`${CDN}/browser/web.js\`. It defines each component the first time its tag appears.
-- In an artifact, publish the stylesheets as the page's own files, because artifact pages block outside stylesheets. Fetch web.css from \`${CDN}/browser/web.css\`.
+- Pin \`@ui-sdk/web\` to exactly ${UI_SDK}. The markup in this file is complete for these components, so copy it. UI SDK's own pages are large (docs/components.md is about 77 KB and each component page 50 to 90 KB): open ${CDN}/docs/components/<name>.md only when you need an attribute or event this file does not show, and do not read docs/components.md up front.
+- Load two stylesheets: [wks.css](/wks.css) (tokens.css, components.css and ui-sdk-theme.css in one file) and UI SDK's \`browser/web.css\`. To load the parts separately, the order is tokens.css, components.css, web.css, then ui-sdk-theme.css. Load one module script, \`${CDN}/browser/web.js\`. It defines each component the first time its tag appears.
+- In an artifact, publish wks.css and web.css as the page's own files, because the artifact sandbox blocks stylesheets from this site. Fetch web.css from \`${CDN}/browser/web.css\`.
+- If jsDelivr cannot be reached where you build, \`npm pack @ui-sdk/web@${UI_SDK}\` is an equal source: the tarball holds \`package/browser/web.css\`, \`package/browser/web.js\` and \`package/docs/\`. If this site cannot be reached, do not rebuild the files from memory. Say so and ask for wks.css, which one person can download from ${BASE}/${VERSION}/wks.css and attach.
+- If web.js does not load, the tags stay undefined: a select or date picker shows an empty button and nothing opens. After building, check that \`customElements.get('ui-select')\` is defined in the running page. A page that must work without the script uses the native controls in the last bullet instead.
 - Declare the layer order first, before any stylesheet: \`<style>@layer base, ui-sdk, wks-ui;</style>\`. Put your own element resets (such as \`button { color: inherit }\`) in the \`base\` layer, or they override the theme.
 - A button inside a trigger or a close part is your own native button. Give it the \`w-btn\` classes like any other button.
 - Write \`hidden\` on dialog, select, menu, popover, tooltip and date picker content so nothing flashes before the script loads.
@@ -398,7 +401,7 @@ Only for projects with no component setup of their own. The sections below marke
 - The official copy of UI SDK is the npm package, served by jsDelivr at ${CDN}/browser/. ${BASE}/ui/ is a mirror of the same version that this site runs on. Use the mirror only when jsDelivr is unreachable, and never from a Claude artifact, whose sandbox blocks scripts from this site.
 - These components need JavaScript. Where a page cannot run a script, use a native \`<select>\`, \`<input type="date">\` and \`<dialog>\` styled with the tokens, and say that you did.
 `;
-const compMd = (list) => list.map((c) => `## ${c.name}\n${c.note}\n\n${c.sdk ? `Built with UI SDK. Attributes and events: https://cdn.jsdelivr.net/npm/@ui-sdk/web@${UI_SDK}/docs/components/${c.sdk}.md\n\n` : ''}${c.rules.map((r) => `- ${r}`).join('\n')}\n\n### Markup\n\n\`\`\`html\n${pretty(DEMOS[c.id])}${EXTRA_MARKUP[c.id] ? '\n\n' + EXTRA_MARKUP[c.id]() : ''}\n\`\`\`\n${BEHAVIOR[c.id] ? `\nBehavior: ${BEHAVIOR[c.id]}\n` : ''}\nTokens: ${c.tokens.map((t) => `\`--${t}\``).join(', ')}`).join('\n\n');
+const compMd = (list) => list.map((c) => `## ${c.name}\n${c.note}\n\n${c.sdk ? `Built with UI SDK. The markup below is complete. Only for an attribute or event it does not show: https://cdn.jsdelivr.net/npm/@ui-sdk/web@${UI_SDK}/docs/components/${c.sdk}.md\n\n` : ''}${c.rules.map((r) => `- ${r}`).join('\n')}\n\n### Markup\n\n\`\`\`html\n${pretty(DEMOS[c.id])}${EXTRA_MARKUP[c.id] ? '\n\n' + EXTRA_MARKUP[c.id]() : ''}\n\`\`\`\n${BEHAVIOR[c.id] ? `\nBehavior: ${BEHAVIOR[c.id]}\n` : ''}\nTokens: ${c.tokens.map((t) => `\`--${t}\``).join(', ')}`).join('\n\n');
 const MARKUP_NOTE = `## How to use this file
 
 - Load [tokens.css](/tokens.css) and [components.css](/components.css). Every class below is in components.css and reads only tokens, so light and dark work without extra code.
@@ -456,12 +459,13 @@ First check what the project already has:
 When building WKS UI with no component setup:
 - Read ${BASE}/llms.txt first. It has the rules that matter most and links to every file.
 - Before building, read ${BASE}/components.md. It has every component's markup, states, rules and tokens in one file. Read patterns.md the same way when you need filters, breadcrumbs, empty states or file upload, and guidelines.md before you choose a radius, gap, control height or text style.
-- Fetch ${BASE}/tokens.css and ${BASE}/components.css and publish them as the page's own files, linked in that order, before UI SDK's web.css and the theme. If the page can only be a single HTML file, put their contents in a <style> tag instead. Don't link them from the site; the artifact sandbox blocks stylesheets from it.
-- For ${UI_SDK_PARTS}, use UI SDK web components (@ui-sdk/web, pinned to exactly ${UI_SDK}) with ${BASE}/ui-sdk-theme.css. Load ${CDN}/browser/web.js as a module script, publish ${CDN}/browser/web.css as one of the page's own files, and follow the "UI SDK with the WKS theme" section of components.md. Don't use UI SDK for anything else.
+- Fetch ${BASE}/wks.css (tokens, components and the UI SDK theme in one file) and publish it as one of the page's own files. If the page can only be a single HTML file, put its contents in a <style> tag instead. Don't link them from the site; the artifact sandbox blocks stylesheets from it.
+- For ${UI_SDK_PARTS}, use UI SDK web components (@ui-sdk/web, pinned to exactly ${UI_SDK}) with the theme that is already in wks.css. Load ${CDN}/browser/web.js as a module script, publish ${CDN}/browser/web.css as one of the page's own files, and follow the "UI SDK with the WKS theme" section of components.md. Don't use UI SDK for anything else.
 - Style only with the tokens and the w-* classes. Use semantic tokens (--color-bg, --color-border), never raw hex values or primitives.
 - Ink (--color-primary) is for actions and selection. Brand red (--color-brand) is only for brand surfaces. Red on a control means danger.
 - Load the fonts, because the tokens only name them. In an artifact, add the Google Fonts tags from ${BASE}/typography.md to the head; the artifact sandbox blocks font files from other sites, so fonts.css does not work there. Anywhere else, link ${BASE}/fonts.css.
 - In anything that keeps linking a file from the site after it is built (an app, a long-lived prototype), use the /${VERSION}/ path, such as ${BASE}/${VERSION}/tokens.css. Root paths are the latest version and can change with any deploy.
+- To filter a table or list, use the Table filters pattern from patterns.md, not a row of select fields above the table.
 - Name icons by role from ${BASE}/icons.json and inline them as SVG at a 1.5px rendered stroke.
 - Dark mode is data-color-scheme="dark" on the html element, and data-color-scheme="light" forces light. With no attribute the page follows the system setting. UI SDK components follow along. The older data-theme attribute still works.
 - Never redraw or recolor the WKS logo.
@@ -570,6 +574,7 @@ const DATA = [
   ['tokens.dark.json', 'Dark theme overrides, same format'],
   ['tokens.resolver.json', 'How light and dark combine (DTCG resolver)'],
   ['tokens.css', 'CSS custom properties for light and dark, ready to import'],
+  ['wks.css', 'tokens.css, components.css and ui-sdk-theme.css in one file. The one stylesheet to copy into an artifact or a plain page'],
   ['components.css', 'Styles for every component and pattern, token-only. Load after tokens.css'],
   ['ui-sdk-theme.css', `WKS theme for UI SDK web components ${UI_SDK}. Load after UI SDK's web.css. Only for projects with no component setup`],
   ['fonts.css', 'Font faces for the four families, with absolute URLs to the files in /fonts. Not for Claude artifacts, which must use Google Fonts (see typography.md)'],
@@ -596,7 +601,8 @@ The rules that matter most:
 - Surfaces on the page use \`--shadow-card\` and floating ones \`--shadow-elevated\`, with no border. Never a single drop shadow.
 - Load the fonts yourself, as typography.md shows. The tokens only name them. Text uses the \`.type-*\` classes. Layering uses the \`--z-*\` tokens.
 - Motion uses \`--ease-out\` or \`--ease-in-out\` with \`--duration-fast\`, \`-base\` or \`-slow\`. No overshoot.
-- Copy markup from components.md. Load tokens.css, components.css, UI SDK's web.css, then ui-sdk-theme.css.
+- A table or list that can be filtered uses the Table filters pattern in patterns.md (chips of property, operator, value), not a row of select fields.
+- Copy markup from components.md. Load wks.css (tokens, components and the UI SDK theme in one file) and UI SDK's web.css.
 - A token at \`group.name\` in tokens.json is the CSS custom property \`--group-name\`.
 
 ## Versions
@@ -619,7 +625,7 @@ ${DOCS.map(([f, t, d]) => `- [${t}](/${f}): ${d}`).join('\n')}
 `;
 const llmsFull = `# WKS Design System: full text\n\n> Every docs page in one file. Token values are in /tokens.json and /tokens.css.\n\n` + DOCS.map(([f]) => md[f].replace(/^# /, '# ').replace(/^(#+) /gm, '#$1 ')).join('\n---\n\n');
 
-const FILES = { 'llms.txt': llms, 'llms-full.txt': llmsFull, 'tokens.json': tokensJson, 'tokens.dark.json': darkJson, 'tokens.resolver.json': resolverJson, 'tokens.css': cssSrc, 'components.css': componentsCss, 'fonts.css': fontsCss, 'ui-sdk-theme.css': uiTheme, 'icons.json': JSON.stringify(iconMap, null, 2) + '\n', ...md };
+const FILES = { 'llms.txt': llms, 'llms-full.txt': llmsFull, 'tokens.json': tokensJson, 'tokens.dark.json': darkJson, 'tokens.resolver.json': resolverJson, 'tokens.css': cssSrc, 'wks.css': `/* WKS Design System: tokens.css, components.css and ui-sdk-theme.css in one file. Generated.\n   With UI SDK, also load its web.css (@ui-sdk/web ${UI_SDK}), before or after this file. */\n@layer base, ui-sdk, wks-ui;\n\n/* ── tokens.css ── */\n${cssSrc}\n/* ── components.css ── */\n${componentsCss}\n/* ── ui-sdk-theme.css ── */\n${uiTheme}`, 'components.css': componentsCss, 'fonts.css': fontsCss, 'ui-sdk-theme.css': uiTheme, 'icons.json': JSON.stringify(iconMap, null, 2) + '\n', ...md };
 if (SITE) for (const k of Object.keys(FILES)) if (/\.(md|txt)$/.test(k)) FILES[k] = FILES[k].replaceAll('](/', `](${SITE}/`);
 const size = (s) => { const b = Buffer.byteLength(s); return b < 1024 ? b + ' B' : (b / 1024).toFixed(1) + ' KB'; };
 
@@ -787,6 +793,7 @@ if (!HOSTED_ASSETS) {
 for (const [f, body] of Object.entries(FILES)) fs.writeFileSync(path.join(OUT, f), body);
 /* The same files under /v1/. Links between them stay inside the version; fonts and UI SDK stay at the root. */
 fs.mkdirSync(path.join(OUT, VERSION), { recursive: true });
-const inVersion = (s) => s.replace(new RegExp(SITE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '/(?=[\\w.-]+\\.(?:md|txt|json|css)\\b)', 'g'), `${SITE}/${VERSION}/`);
-for (const [f, body] of Object.entries(FILES)) fs.writeFileSync(path.join(OUT, VERSION, f), /\.(md|txt)$/.test(f) ? inVersion(body) : body);
+const inVersion = (s) => s.replace(new RegExp(SITE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '/(?=(?:fonts/)?[\\w.-]+\\.(?:md|txt|json|css|woff2)\\b)', 'g'), `${SITE}/${VERSION}/`);
+for (const [f, body] of Object.entries(FILES)) fs.writeFileSync(path.join(OUT, VERSION, f), /\.(md|txt)$/.test(f) || f === 'fonts.css' ? inVersion(body) : body);
+if (!HOSTED_ASSETS) fs.cpSync(path.join(here, 'fonts'), path.join(OUT, VERSION, 'fonts'), { recursive: true });
 console.log(`Built ${Object.keys(FILES).length + 1} files to ${OUT}: ${tokenCount} tokens, ${Object.keys(iconMap.icons).length} icons, index.html ${size(html)}`);

@@ -237,7 +237,8 @@ main { padding: var(--spacing-4) var(--spacing-4) var(--spacing-16); min-width: 
   .w-table tbody tr:hover { background: var(--color-item-hover); }
   .w-table tbody tr[aria-selected="true"]:hover { background: var(--color-selected-bg-hover); }
 }
-:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+/* In the base layer, so a component or a theme can replace the ring without a specificity fight. */
+@layer base { :focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; } }
 
 .w-field { display: flex; flex-direction: column; gap: var(--spacing-1-5); min-width: 0; }
 .w-label { font: var(--font-weight-medium) var(--text-body-sm)/var(--leading-body-sm) var(--font-ui); }
@@ -275,7 +276,7 @@ textarea.w-input { height: auto; min-height: 80px; padding: var(--spacing-2) var
 .w-alert { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--spacing-1) var(--spacing-2-5); padding: var(--spacing-3) var(--spacing-3-5); border: 1px solid var(--color-warning-border); border-radius: var(--radius-sm); background: var(--color-warning-bg); font-size: var(--text-body-sm); line-height: var(--leading-body-sm); }
 .w-alert > .ico { color: var(--color-warning); margin-top: 1px; }
 .w-alert b { font-weight: var(--font-weight-semibold); display: block; }
-.w-alert p { color: var(--color-text-secondary); }
+.w-alert p { margin: 0; color: var(--color-text-secondary); }
 .w-alert a { grid-column: 2; font-weight: var(--font-weight-semibold); justify-self: start; }
 .w-alert--danger { background: var(--color-danger-bg); border-color: var(--color-danger-border); }
 .w-alert--danger > .ico, .w-alert--danger a { color: var(--color-danger); }
@@ -335,7 +336,7 @@ ui-field { display: flex; flex-direction: column; gap: var(--spacing-1-5); min-w
 .w-empty { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-2); padding: var(--spacing-8) var(--spacing-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); text-align: center; }
 .w-empty__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--color-secondary); margin-bottom: var(--spacing-2); }
 .w-empty b { font-weight: var(--font-weight-semibold); }
-.w-empty p { font-size: var(--text-body-sm); color: var(--color-text-muted); max-width: 28ch; margin-bottom: var(--spacing-2); }
+.w-empty p { font-size: var(--text-body-sm); color: var(--color-text-muted); max-width: 28ch; margin: 0 0 var(--spacing-2); }
 .w-skel { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
 .w-skel__head { display: flex; justify-content: space-between; padding: 0 var(--spacing-3); height: var(--spacing-control); align-items: center; background: var(--color-surface); border-bottom: 1px solid var(--color-border); font: var(--font-weight-medium) var(--text-caption) var(--font-ui); color: var(--color-text-muted); }
 .w-skel__row { display: flex; justify-content: space-between; gap: var(--spacing-4); height: 40px; align-items: center; padding: 0 var(--spacing-3); border-top: 1px solid var(--color-border-subtle); }
@@ -350,7 +351,7 @@ ui-field { display: flex; flex-direction: column; gap: var(--spacing-1-5); min-w
 .w-file progress::-moz-progress-bar { background: var(--color-progress); }
 .w-file--error { background: var(--color-danger-bg); border-color: var(--color-danger-border); }
 .w-file--error > .ico { color: var(--color-danger); }
-.w-file--error p { grid-column: 2 / -1; font-size: var(--text-caption); color: var(--color-danger); padding-bottom: var(--spacing-1-5); }
+.w-file--error p { margin: 0; grid-column: 2 / -1; font-size: var(--text-caption); color: var(--color-danger); padding-bottom: var(--spacing-1-5); }
 
 @media (prefers-reduced-motion: reduce) {
   .drawer[open] { animation-name: fade-in; }

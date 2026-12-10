@@ -1,5 +1,5 @@
 /* WKS theme for UI SDK web components (@ui-sdk/web 0.1.0-beta.25).
-   Load order: wks-tokens.css, then UI SDK's web.css, then this file.
+   Load order: tokens.css, components.css, UI SDK's web.css, then this file.
    Part 1 maps WKS tokens onto UI SDK's --ui-* tokens. Part 2 holds the rules those tokens cannot express.
    Everything sits in the wks-ui layer: above UI SDK's own ui-sdk layer, below a product's own styles. */
 @layer ui-sdk, wks-ui;
@@ -29,7 +29,7 @@
     --ui-font-mono: var(--font-mono);
     --ui-icon-size: var(--icon-size-md);
 
-    /* Lucide at a rendered 1.5px stroke on a 16px icon (1.5 * 24 / 16 = 2.25), round caps. Roles from wks-icons.json. */
+    /* Lucide at a rendered 1.5px stroke on a 16px icon (1.5 * 24 / 16 = 2.25), round caps. Roles from icons.json. */
     --ui-icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     --ui-icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
     --ui-icon-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
@@ -126,6 +126,10 @@
     }
   }
   @keyframes wks-ui-spin { to { rotate: 360deg; } }
+
+  /* A date picker fills its field, like every other WKS control. */
+  [data-slot="field"] > ui-date-picker, ui-field > ui-date-picker { display: block; width: 100%; }
+  ui-date-picker > ui-date-picker-input, ui-date-picker > ui-date-picker-input > input { width: 100%; }
 
   /* Fields. WKS controls are 36px tall and set type at 16px so phones do not zoom. */
   :is(

@@ -185,7 +185,7 @@
   --z-toast: 40;     /* above dialogs, so a confirmation is never hidden */
   --z-tooltip: 50;   /* always on top */
 
-  /* Icons. Role names map to a library in wks-icons.json. */
+  /* Icons. Role names map to a library in icons.json. */
   --icon-stroke: 1.5px;     /* rendered stroke at every size */
   --icon-size-xs: 0.75rem; --icon-size-sm: 0.875rem; --icon-size-md: 1rem; --icon-size-lg: 1.125rem; --icon-size-xl: 1.25rem;
 }
