@@ -1,0 +1,308 @@
+/* WKS theme for UI SDK web components (@ui-sdk/web 0.1.0-beta.25).
+   Load order: wks-tokens.css, then UI SDK's web.css, then this file.
+   Part 1 maps WKS tokens onto UI SDK's --ui-* tokens. Part 2 holds the rules those tokens cannot express.
+   Everything sits in the wks-ui layer: above UI SDK's own ui-sdk layer, below a product's own styles. */
+@layer ui-sdk, wks-ui;
+
+@layer wks-ui {
+  /* ───────── Part 1: token map ─────────
+     Every value points at a WKS token, so the dark theme, reduced motion and any later token change follow with no second map. */
+  :root {
+    --ui-background: var(--color-bg);
+    --ui-foreground: var(--color-foreground);
+    --ui-muted: var(--color-item-hover);
+    --ui-muted-foreground: var(--color-text-muted);
+    --ui-border: var(--color-border);
+    --ui-input: var(--color-border-control);
+    --ui-primary: var(--color-primary);                 /* ink, never brand red */
+    --ui-primary-foreground: var(--color-primary-foreground);
+    --ui-destructive: var(--color-danger);              /* red on a control means danger */
+    --ui-ring: var(--color-focus-ring);
+    --ui-ring-border: var(--color-focus-ring);
+    --ui-overlay: var(--color-overlay);
+    --ui-shadow: var(--shadow-elevated);                /* every UI SDK shadow user is a lifted surface */
+    --ui-radius: var(--radius-sm);                      /* 4 on controls. UI SDK derives 2 for items (x1.5 - spacing) and 6 for menus (x1.5) */
+    --ui-spacing: var(--spacing-1);
+    --ui-font-size: var(--text-body-sm);
+    --ui-line-height: var(--leading-body-sm);
+    --ui-font-sans: var(--font-ui);
+    --ui-font-mono: var(--font-mono);
+    --ui-icon-size: var(--icon-size-md);
+
+    /* Lucide at a rendered 1.5px stroke on a 16px icon (1.5 * 24 / 16 = 2.25), round caps. Roles from wks-icons.json. */
+    --ui-icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    --ui-icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+    --ui-icon-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+    --ui-icon-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5v14'/%3E%3C/svg%3E");
+    --ui-icon-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+    --ui-icon-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18'/%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3C/svg%3E");
+    --wks-icon-select-toggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E");
+    --wks-icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23767676' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+  }
+
+  /* ───────── Part 2: what the tokens cannot say ───────── */
+
+  /* Focus. UI SDK draws a 4px ring flush to the edge. WKS: 2px ink ring, 2px away. */
+  :where([data-slot]):focus-visible,
+  :is(a, summary):focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Buttons. UI SDK ships three looks (outline, solid, tinted destructive) at one size, with no press or motion.
+     WKS needs six variants, three sizes, exact hover and pressed colours, the press scale and its own disabled look. */
+  :is(
+    [data-slot="button"], [data-slot="toggle"],
+    [data-slot="dialog-trigger"], [data-slot="dialog-close"],
+    [data-slot="alert-dialog-trigger"], [data-slot="alert-dialog-close"],
+    [data-slot="drawer-trigger"], [data-slot="drawer-close"],
+    [data-slot="popover-trigger"], [data-slot="popover-close"],
+    [data-slot="menu-trigger"], [data-slot="tooltip-trigger"], [data-slot="combobox-trigger"]
+  ) {
+    gap: var(--spacing-2);
+    height: var(--spacing-control);
+    padding-inline: var(--spacing-3-5);
+    border-color: var(--color-border-control);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1;
+    transition: background-color var(--duration-fast) var(--ease-out), scale var(--duration-fast) var(--ease-out);
+
+    &:hover:not([data-disabled]) { background: var(--color-item-hover); }
+    &:active:not([data-disabled]) { background: var(--color-secondary-hover); scale: var(--scale-press); }
+
+    &[data-variant="solid"] {
+      border-color: transparent;
+      background: var(--color-primary);
+      &:hover:not([data-disabled]) { background: var(--color-primary-hover); }
+      &:active:not([data-disabled]) { background: var(--color-primary-active); }
+    }
+    &[data-variant="secondary"] {
+      border-color: transparent;
+      background: var(--color-secondary);
+      &:hover:not([data-disabled]) { background: var(--color-secondary-hover); }
+      &:active:not([data-disabled]) { background: var(--color-secondary-active); }
+    }
+    &[data-variant="ghost"] {
+      border-color: transparent;
+      background: transparent;
+      &:hover:not([data-disabled]) { background: var(--color-item-hover); }
+      &:active:not([data-disabled]) { background: var(--color-secondary-hover); }
+    }
+    &[data-variant="destructive"] {
+      border-color: var(--color-danger-outline);
+      background: var(--color-bg);
+      color: var(--color-danger);
+      &:hover:not([data-disabled]) { background: var(--color-danger-bg); }
+      &:active:not([data-disabled]) { background: var(--color-danger-bg-active); }
+    }
+    &[data-variant="destructive-solid"] {
+      border-color: transparent;
+      background: var(--color-danger-solid);
+      color: var(--color-danger-foreground);
+      &:hover:not([data-disabled]) { background: var(--color-danger-solid-hover); }
+      &:active:not([data-disabled]) { background: var(--color-danger-solid-active); }
+    }
+
+    &[data-size="sm"] { height: var(--spacing-control-sm); padding-inline: var(--spacing-3); font-size: var(--text-control-sm); }
+    &[data-size="lg"] { height: var(--spacing-control-lg); padding-inline: var(--spacing-4); font-size: var(--text-body); }
+    &[aria-label]:has(> svg:only-child) { width: var(--spacing-control); padding: 0; }
+
+    &[data-disabled] {
+      opacity: 1;
+      border-color: transparent;
+      background: var(--color-secondary);
+      color: var(--color-text-disabled);
+    }
+
+    /* UI SDK sets data-pending while a press handler's promise runs. WKS shows its spinner. */
+    &[data-pending] { cursor: progress; }
+    &[data-pending]::before {
+      content: "";
+      width: 14px; height: 14px;
+      border-radius: var(--radius-full);
+      border: 2px solid color-mix(in srgb, currentColor 35%, transparent);
+      border-top-color: currentColor;
+      animation: wks-ui-spin 0.8s var(--ease-linear) infinite;
+    }
+  }
+  @keyframes wks-ui-spin { to { rotate: 360deg; } }
+
+  /* Fields. WKS controls are 36px tall and set type at 16px so phones do not zoom. */
+  :is(
+    [data-slot="input"], [data-slot="combobox-input"], [data-slot="autocomplete-input"],
+    [data-slot="date-picker-input"], [data-slot="select-trigger"]
+  ) {
+    height: var(--spacing-control);
+    font-size: var(--text-body);
+    &::placeholder { color: var(--color-text-placeholder); opacity: 1; }
+    &:is([data-invalid], [aria-invalid="true"]) { border-color: var(--color-danger-outline); }
+    &[data-disabled] { opacity: 1; border-color: var(--color-border); background: var(--color-surface); color: var(--color-text-secondary); }
+  }
+  [data-slot="select-trigger"] { --ui-icon: var(--wks-icon-select-toggle); }
+  [data-slot="select-value"][data-placeholder] { color: var(--color-text-placeholder); }
+  :is([data-slot="field-label"], [data-slot="select-label"]) { font-size: var(--text-body-sm); line-height: var(--leading-body-sm); }
+  :is([data-slot="field-description"], [data-slot="field-error"], [data-slot="date-picker-hint"]) { font-size: var(--text-caption); line-height: var(--leading-caption); }
+
+  /* Lifted surfaces. The elevated shadow already carries the hairline ring, so the border comes off.
+     Motion: enter at --duration-base with a small scale and 8px of travel away from the trigger, exit at --duration-fast. */
+  :is(
+    [data-slot="menu-content"], [data-slot="select-content"], [data-slot="combobox-content"],
+    [data-slot="autocomplete-content"], [data-slot="popover-content"], [data-slot="hover-card-content"],
+    [data-slot="date-picker-content"]
+  ) {
+    border: 0;
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      scale var(--duration-base) var(--ease-out),
+      translate var(--duration-base) var(--ease-out);
+
+    &:is([data-starting-style], [data-ending-style]) { opacity: 0; scale: var(--scale-enter-sm); }
+    &[data-starting-style] { translate: 0 calc(var(--distance-md) * -1); }
+    &[data-starting-style][data-side="top"] { translate: 0 var(--distance-md); }
+    &[data-ending-style] { transition-duration: var(--duration-fast); }
+  }
+
+  /* List rows: 32px, 2px corners (UI SDK derives the 2 from the radius token). */
+  :is([data-slot="menu-item"], [data-slot="select-item"], [data-slot="combobox-item"], [data-slot="autocomplete-item"], [data-slot="listbox-item"]) {
+    min-height: var(--spacing-control-sm);
+    &[data-selected] { font-weight: var(--font-weight-medium); }
+  }
+
+  /* Searchable select. UI SDK's stylesheet has no rules for these parts, so the look is all WKS. */
+  [data-slot="select-input"] {
+    width: 100%;
+    height: var(--spacing-control);
+    margin-bottom: var(--spacing-1);
+    padding-inline: var(--spacing-8) var(--spacing-2-5);
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+    background: var(--wks-icon-search) var(--spacing-2) center / var(--icon-size-md) no-repeat;
+    color: var(--color-foreground);
+    font: inherit;
+    font-size: var(--text-body);
+    outline: none;
+    &::placeholder { color: var(--color-text-placeholder); opacity: 1; }
+  }
+  [data-slot="select-list"] { display: block; }
+  [data-slot="select-group"] { display: block; }
+  [data-slot="select-group-label"] {
+    display: block;
+    padding: var(--spacing-1-5) var(--spacing-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-caption);
+    line-height: var(--leading-caption);
+  }
+  [data-slot="select-empty"]:not(:empty) {
+    display: block;
+    padding: var(--spacing-3) var(--spacing-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-body-sm);
+  }
+  [data-slot="select-item-text"] mark { background: none; color: inherit; font-weight: var(--font-weight-semibold); }
+
+  /* Dialog: 8px corners, no border, 20px padding, WKS title style, and the slow enter with a fast exit. */
+  :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) {
+    width: min(440px, calc(100% - var(--spacing-8)));
+    padding: var(--spacing-5);
+    border: 0;
+    border-radius: var(--radius-lg);
+    transition: opacity var(--duration-slow) var(--ease-out), scale var(--duration-slow) var(--ease-out);
+
+    &:is([data-starting-style], [data-ending-style]) { opacity: 0; scale: var(--scale-enter-lg); }
+    &[data-ending-style] { transition-duration: var(--duration-fast); }
+  }
+  :is([data-slot="dialog-backdrop"], [data-slot="alert-dialog-backdrop"]) {
+    transition: opacity var(--duration-slow) var(--ease-out);
+    &:is([data-starting-style], [data-ending-style]) { opacity: 0; }
+    &[data-ending-style] { transition-duration: var(--duration-fast); }
+  }
+  :is([data-slot="dialog-title"], [data-slot="alert-dialog-title"]) {
+    margin: 0;
+    font: var(--font-weight-semibold) var(--text-title-sm)/var(--leading-h3) var(--font-ui);
+  }
+  :is([data-slot="dialog-description"], [data-slot="alert-dialog-description"]) {
+    margin: calc(var(--spacing-2) * -1) 0 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-body-sm);
+    line-height: var(--leading-body-sm);
+  }
+
+  /* Calendar: 2px corners on days, the WKS range fill, ink for the chosen ends. */
+  [data-slot="calendar-day"] {
+    border-radius: var(--radius-xs);
+    transition: background-color var(--duration-fast) var(--ease-out);
+    &[data-today] { text-decoration: none; font-weight: var(--font-weight-semibold); box-shadow: inset 0 0 0 1px var(--color-border-control); }
+    &[data-range-middle] { background: var(--color-range-bg); color: var(--color-range-text); box-shadow: none; }
+    &:is([data-outside], [data-disabled]) { color: var(--color-text-disabled); }
+  }
+  [data-slot="calendar-heading"] { font-weight: var(--font-weight-semibold); }
+  /* The row that holds Previous, the month and Next. UI SDK's stylesheet leaves it unstyled when the parts are wrapped. */
+  :is([data-slot="date-picker-content"], [data-slot="calendar"]) > :has(> * > [data-slot="calendar-previous"]) {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2);
+  }
+  [data-slot="date-picker-preset"] { border-color: var(--color-border-control); }
+}
+
+/* ───────── Part 3: menu, popover, tooltip and toast ───────── */
+@layer wks-ui {
+  /* Menu: 240 wide like the WKS menu. A destructive item is danger red; a disabled one is the disabled text colour, not faded. */
+  [data-slot="menu-content"] { min-width: 15rem; }
+  [data-slot="menu-item"] {
+    & > svg { flex-shrink: 0; }
+    &[data-variant="destructive"] { color: var(--color-danger); }
+    &[data-disabled] { opacity: 1; color: var(--color-text-disabled); }
+  }
+  [data-slot="menu-shortcut"] { font-size: var(--text-caption); }
+  [data-slot="menu-group-label"] { font-size: var(--text-caption); }
+
+  /* Popover: padding 16, WKS text styles. */
+  [data-slot="popover-content"] { padding: var(--spacing-4); gap: var(--spacing-2); }
+  [data-slot="popover-title"] { font-weight: var(--font-weight-semibold); }
+  [data-slot="popover-description"] { margin: 0; color: var(--color-text-secondary); }
+
+  /* Tooltip: inverse colours, caption size, a quick fade. */
+  [data-slot="tooltip-content"] {
+    background: var(--color-inverse);
+    color: var(--color-inverse-foreground);
+    font-size: var(--text-caption);
+    line-height: var(--leading-caption);
+    transition: opacity var(--duration-fast) var(--ease-out);
+    &:is([data-starting-style], [data-ending-style]) { opacity: 0; }
+  }
+
+  /* Toast: the dark WKS toast, at least 48 tall, above dialogs. It rises 8px as it enters and fades as it leaves. */
+  [data-slot="toast-region"] { z-index: var(--z-toast); margin: var(--spacing-4); max-width: calc(100vw - var(--spacing-8)); }
+  [data-slot="toast"] {
+    flex-wrap: nowrap;
+    gap: var(--spacing-1);
+    min-height: 48px;
+    padding: var(--spacing-1) var(--spacing-1) var(--spacing-1) var(--spacing-3-5);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-toast-bg);
+    color: var(--color-toast-foreground);
+    box-shadow: var(--shadow-elevated);
+    font-size: var(--text-body-sm);
+    transition: opacity var(--duration-base) var(--ease-out), translate var(--duration-base) var(--ease-out);
+    &[data-starting-style] { opacity: 0; translate: 0 var(--distance-md); }
+    &[data-ending-style] { opacity: 0; transition-duration: var(--duration-fast); }
+    & :focus-visible { outline-color: var(--color-toast-foreground); }
+  }
+  [data-slot="toast-title"] { font-weight: var(--font-weight-medium); padding-block: var(--spacing-2); overflow-wrap: anywhere; }
+  [data-slot="toast-description"] { color: var(--color-toast-muted); }
+  :is([data-slot="toast-action"], [data-slot="toast-close"]) {
+    height: 40px;
+    border: 0;
+    background: transparent;
+    color: var(--color-toast-foreground);
+    font-weight: var(--font-weight-semibold);
+    &:hover:not([data-disabled]) { background: color-mix(in srgb, var(--color-toast-foreground) 12%, transparent); }
+    &:active:not([data-disabled]) { background: color-mix(in srgb, var(--color-toast-foreground) 20%, transparent); }
+  }
+  [data-slot="toast-close"] { width: 40px; min-width: 40px; padding: 0; color: var(--color-toast-muted); }
+}
+@layer wks-ui {
+  [data-slot="popover-content"] [data-slot="popover-close"] { align-self: flex-start; }
+}

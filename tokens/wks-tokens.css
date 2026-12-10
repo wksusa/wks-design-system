@@ -1,0 +1,338 @@
+/* WKS design tokens. Generated from the Paper file "WKS Design" on 2026-12-10.
+   Light values sit on :root. The dark theme overrides the same names, so components never reference a theme.
+   Type sizes are rem and line heights are unitless so text follows the reader's font size setting. */
+
+:root {
+  color-scheme: light;
+
+  /* Primitives */
+  --color-wks-white: #FFFFFF;
+  --color-wks-black: #000000;
+  --color-wks-red: #CF3339;
+  --color-wks-gold-1: #FFE1C3;
+  --color-wks-gold-2: #F3C99D;
+  --color-neutral-50: #F7F7F7;
+  --color-neutral-100: #F1F1F1;
+  --color-neutral-200: #E2E2E2;
+  --color-neutral-300: #C8C8C8;
+  --color-neutral-400: #9E9E9E;
+  --color-neutral-500: #767676;
+  --color-neutral-600: #5E5E5E;
+  --color-neutral-700: #3F3F3F;
+  --color-neutral-800: #2B2B2B;
+  --color-neutral-900: #161616;
+  --color-red-50: #FBEFEE;
+  --color-red-100: #F7DEDC;
+  --color-red-200: #EFBBB6;
+  --color-red-300: #E5928C;
+  --color-red-400: #DB6561;
+  --color-red-500: var(--color-wks-red);
+  --color-red-600: #B22C31;
+  --color-red-700: #912428;
+  --color-red-800: #6C1B1E;
+  --color-red-900: #4B1215;
+  --color-neutral-dot: var(--color-neutral-500);
+
+  /* Semantic colors */
+  --color-bg: var(--color-wks-white);
+  --color-primary: var(--color-neutral-900);
+  --color-surface: var(--color-neutral-50);
+  --color-border: var(--color-neutral-200);
+  --color-text-muted: var(--color-neutral-600);
+  --color-primary-hover: var(--color-neutral-800);
+  --color-border-input: var(--color-neutral-500);
+  --color-focus-ring: var(--color-neutral-900);
+  --color-brand-text: var(--color-red-600);
+  --color-danger: var(--color-red-600);
+  --color-success-bg: #E6F4EA;
+  --color-success: #1A6533;
+  --color-warning-bg: var(--color-wks-gold-1);
+  --color-warning: #6E400B;
+  --color-danger-bg: var(--color-red-50);
+  --color-foreground: var(--color-neutral-900);
+  --color-text-secondary: #3B3B3B;
+  --color-text-placeholder: var(--color-neutral-500);
+  --color-primary-foreground: var(--color-wks-white);
+  --color-canvas: var(--color-neutral-100);
+  --color-secondary: var(--color-neutral-100);
+  --color-item-hover: var(--color-neutral-100);
+  --color-skeleton: var(--color-neutral-100);
+  --color-border-subtle: var(--color-neutral-100);
+  --color-switch-thumb: var(--color-wks-white);
+  --color-switch-off: var(--color-neutral-500);
+  --color-success-dot: #1F7A3D;
+  --color-warning-dot: #9A5B12;
+  --color-danger-dot: var(--color-red-600);
+  --color-warning-border: var(--color-wks-gold-2);
+  --color-danger-border: var(--color-red-200);
+  --color-danger-outline: var(--color-red-600);
+  --color-selected-bg: var(--color-neutral-100);
+  --color-range-bg: var(--color-selected-bg);
+  --color-range-text: var(--color-neutral-900);
+  --color-avatar-bg: var(--color-neutral-100);
+  --color-inverse: var(--color-wks-black);
+  --color-inverse-foreground: var(--color-wks-white);
+  --color-toast-bg: var(--color-neutral-900);
+  --color-toast-foreground: var(--color-wks-white);
+  --color-toast-muted: #C7C7C7;
+  --color-progress: var(--color-neutral-900);
+  --color-spinner-track: #FFFFFF59;
+  --color-overlay: #16161673;
+  --color-brand: var(--color-wks-red);
+  --color-brand-foreground: var(--color-wks-white);
+  --color-primary-active: var(--color-neutral-700);
+  --color-secondary-hover: var(--color-neutral-200);
+  --color-secondary-active: var(--color-neutral-300);
+  --color-text-disabled: var(--color-neutral-500);
+  --color-border-control: var(--color-neutral-500);
+  --color-danger-solid: var(--color-red-600);
+  --color-danger-solid-hover: var(--color-red-700);
+  --color-danger-foreground: var(--color-wks-white);
+  --color-danger-bg-active: var(--color-red-100);
+  --color-selected-bg-hover: var(--color-neutral-200);
+  --color-danger-solid-active: var(--color-red-800);
+
+  /* Type */
+  --font-primary: "Montserrat", system-ui, sans-serif;
+  --font-ui: "Inter", system-ui, sans-serif;
+  --font-specialty: "Playball", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* Token names, code, IDs. Never for body copy. */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --text-overline: 0.6875rem; /* 11px */
+  --text-caption: 0.75rem; /* 12px */
+  --text-body-sm: 0.875rem; /* 14px */
+  --text-body: 1rem; /* 16px */
+  --text-h3: 1.25rem; /* 20px */
+  --text-h2: 1.75rem; /* 28px */
+  --text-specialty: 2rem; /* 32px */
+  --text-h1: 2.25rem; /* 36px */
+  --text-display: 3rem; /* 48px */
+  --text-control-sm: 0.8125rem; /* 13px */
+  --text-title-sm: 1.125rem; /* 18px */
+  --leading-overline: 1.45; /* 16 / 11 */
+  --leading-caption: 1.33; /* 16 / 12 */
+  --leading-body-sm: 1.43; /* 20 / 14 */
+  --leading-body: 1.5; /* 24 / 16 */
+  --leading-h3: 1.4; /* 28 / 20 */
+  --leading-h2: 1.29; /* 36 / 28 */
+  --leading-specialty: 1.25; /* 40 / 32 */
+  --leading-h1: 1.22; /* 44 / 36 */
+  --leading-display: 1.17; /* 56 / 48 */
+  --leading-overline-compact: 1.27; /* 14 / 11 */
+  --leading-body-sm-compact: 1.29; /* 18 / 14 */
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.16em;
+
+  /* Space, size, radius */
+  --spacing-0-5: 2px;
+  --spacing-1: 4px;
+  --spacing-1-5: 6px;
+  --spacing-2: 8px;
+  --spacing-2-5: 10px;
+  --spacing-3: 12px;
+  --spacing-3-5: 14px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-control-sm: 32px;
+  --spacing-control: 36px;
+  --spacing-control-lg: 44px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 999px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  /* Motion. Paper cannot store durations or curves, so these live here and on the brand sheet.
+     Never use the browser's ease or ease-in-out. Exits always use --duration-fast. */
+  --duration-fast: 150ms;   /* hover and press colour, tooltips, every exit */
+  --duration-base: 250ms;   /* dropdowns, menus, popovers */
+  --duration-slow: 350ms;   /* dialogs, drawers, panels */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);     /* default: enters, exits, state changes */
+  --ease-in-out: cubic-bezier(0.66, 0, 0.34, 1);  /* on-screen moves from A to B: tab indicator, switch thumb */
+  --ease-linear: linear;                          /* spinner and other loops */
+  --scale-press: 0.96;      /* pressed button, never when disabled */
+  --scale-enter-sm: 0.97;   /* tooltip and dropdown enter */
+  --scale-enter-lg: 0.98;   /* dialog and panel enter */
+  --distance-sm: 4px;       /* text swap */
+  --distance-md: 8px;       /* popup travel, away from its trigger */
+
+  /* Elevation. Paper cannot store layered shadows, so these live here.
+     Never one drop shadow: a hairline ring instead of a border, a tight contact shadow and a soft ambient, all at very low opacity.
+     Only these two presets. A surface with a shadow has no border. */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.02), 0 0 0 0.5px rgba(0, 0, 0, 0.08); /* A panel sitting on a surface: close drop, soft spread, hairline ring */
+  --shadow-elevated: 0 4px 8px rgba(0, 0, 0, 0.02), 0 8px 12px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.04), 0 0 0 0.5px #E0E0E0; /* Menus, dialogs, toasts, lifted cards: spread, wide ambient, mid, contact, hairline ring */
+
+  /* Layer order. Never write a raw z-index. Native dialogs use the top layer and need none. */
+  --z-sticky: 10;    /* top bars, sticky table headers */
+  --z-menu: 20;      /* dropdowns, popovers, date pickers */
+  --z-dialog: 30;    /* the overlay and the dialog on it */
+  --z-toast: 40;     /* above dialogs, so a confirmation is never hidden */
+  --z-tooltip: 50;   /* always on top */
+
+  /* Icons. Role names map to a library in wks-icons.json. */
+  --icon-stroke: 1.5px;     /* rendered stroke at every size */
+  --icon-size-xs: 0.75rem; --icon-size-sm: 0.875rem; --icon-size-md: 1rem; --icon-size-lg: 1.125rem; --icon-size-xl: 1.25rem;
+}
+
+/* Dark theme: the same names, new values. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-foreground: var(--color-neutral-100);
+  --color-text-secondary: var(--color-neutral-300);
+  --color-text-muted: var(--color-neutral-400);
+  --color-text-placeholder: #858585;
+  --color-primary-foreground: var(--color-neutral-900);
+  --color-canvas: #121212;
+  --color-bg: #1C1C1C;
+  --color-surface: #232323;
+  --color-secondary: var(--color-neutral-800);
+  --color-item-hover: var(--color-neutral-800);
+  --color-skeleton: var(--color-neutral-800);
+  --color-border: #333333;
+  --color-border-subtle: #2A2A2A;
+  --color-border-input: var(--color-neutral-500);
+  --color-focus-ring: var(--color-neutral-100);
+  --color-primary: var(--color-neutral-100);
+  --color-primary-hover: var(--color-neutral-300);
+  --color-danger: var(--color-red-300);
+  --color-danger-bg: #3A1618;
+  --color-danger-border: var(--color-red-800);
+  --color-danger-outline: var(--color-red-400);
+  --color-danger-dot: var(--color-red-400);
+  --color-selected-bg: var(--color-neutral-800);
+  --color-range-bg: var(--color-selected-bg);
+  --color-range-text: var(--color-neutral-100);
+  --color-success: #8FD0A3;
+  --color-success-bg: #15301E;
+  --color-success-dot: #4CB26E;
+  --color-warning: var(--color-wks-gold-2);
+  --color-warning-bg: #3A2A16;
+  --color-warning-dot: var(--color-wks-gold-2);
+  --color-warning-border: #6B4E2A;
+  --color-avatar-bg: var(--color-neutral-800);
+  --color-inverse: var(--color-neutral-100);
+  --color-inverse-foreground: var(--color-neutral-900);
+  --color-toast-bg: var(--color-neutral-800);
+  --color-toast-foreground: var(--color-wks-white);
+  --color-toast-muted: var(--color-neutral-400);
+  --color-progress: var(--color-neutral-100);
+  --color-switch-thumb: var(--color-neutral-900);
+  --color-switch-off: var(--color-neutral-500);
+  --color-neutral-dot: var(--color-neutral-500);
+  --color-spinner-track: #16161659;
+  --color-overlay: #000000A6;
+  --color-primary-active: var(--color-neutral-400);
+  --color-secondary-hover: var(--color-neutral-700);
+  --color-secondary-active: var(--color-neutral-600);
+  --color-text-disabled: #858585;
+  --color-border-control: var(--color-neutral-500);
+  --color-danger-solid: var(--color-red-600);
+  --color-danger-solid-hover: var(--color-red-700);
+  --color-danger-foreground: var(--color-wks-white);
+  --color-danger-bg-active: var(--color-red-900);
+  --color-selected-bg-hover: var(--color-neutral-700);
+  --color-danger-solid-active: var(--color-red-800);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+  --shadow-elevated: 0 4px 8px rgba(0, 0, 0, 0.24), 0 8px 12px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.3), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-foreground: var(--color-neutral-100);
+    --color-text-secondary: var(--color-neutral-300);
+    --color-text-muted: var(--color-neutral-400);
+    --color-text-placeholder: #858585;
+    --color-primary-foreground: var(--color-neutral-900);
+    --color-canvas: #121212;
+    --color-bg: #1C1C1C;
+    --color-surface: #232323;
+    --color-secondary: var(--color-neutral-800);
+    --color-item-hover: var(--color-neutral-800);
+    --color-skeleton: var(--color-neutral-800);
+    --color-border: #333333;
+    --color-border-subtle: #2A2A2A;
+    --color-border-input: var(--color-neutral-500);
+    --color-focus-ring: var(--color-neutral-100);
+    --color-primary: var(--color-neutral-100);
+    --color-primary-hover: var(--color-neutral-300);
+    --color-danger: var(--color-red-300);
+    --color-danger-bg: #3A1618;
+    --color-danger-border: var(--color-red-800);
+    --color-danger-outline: var(--color-red-400);
+    --color-danger-dot: var(--color-red-400);
+    --color-selected-bg: var(--color-neutral-800);
+    --color-range-bg: var(--color-selected-bg);
+    --color-range-text: var(--color-neutral-100);
+    --color-success: #8FD0A3;
+    --color-success-bg: #15301E;
+    --color-success-dot: #4CB26E;
+    --color-warning: var(--color-wks-gold-2);
+    --color-warning-bg: #3A2A16;
+    --color-warning-dot: var(--color-wks-gold-2);
+    --color-warning-border: #6B4E2A;
+    --color-avatar-bg: var(--color-neutral-800);
+    --color-inverse: var(--color-neutral-100);
+    --color-inverse-foreground: var(--color-neutral-900);
+    --color-toast-bg: var(--color-neutral-800);
+    --color-toast-foreground: var(--color-wks-white);
+    --color-toast-muted: var(--color-neutral-400);
+    --color-progress: var(--color-neutral-100);
+    --color-switch-thumb: var(--color-neutral-900);
+    --color-switch-off: var(--color-neutral-500);
+    --color-neutral-dot: var(--color-neutral-500);
+    --color-spinner-track: #16161659;
+    --color-overlay: #000000A6;
+    --color-primary-active: var(--color-neutral-400);
+    --color-secondary-hover: var(--color-neutral-700);
+    --color-secondary-active: var(--color-neutral-600);
+    --color-text-disabled: #858585;
+    --color-border-control: var(--color-neutral-500);
+    --color-danger-solid: var(--color-red-600);
+    --color-danger-solid-hover: var(--color-red-700);
+    --color-danger-foreground: var(--color-wks-white);
+    --color-danger-bg-active: var(--color-red-900);
+    --color-selected-bg-hover: var(--color-neutral-700);
+    --color-danger-solid-active: var(--color-red-800);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+    --shadow-elevated: 0 4px 8px rgba(0, 0, 0, 0.24), 0 8px 12px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.3), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+  }
+}
+
+/* Text styles. One class sets family, weight, size, line height and tracking together, so nobody assembles them by hand. */
+.type-display { font: var(--font-weight-light) var(--text-display)/var(--leading-display) var(--font-primary); letter-spacing: var(--tracking-tight); } /* One per page at most. Brand and marketing surfaces. */
+.type-h1 { font: var(--font-weight-light) var(--text-h1)/var(--leading-h1) var(--font-primary); letter-spacing: var(--tracking-tight); } /* Page titles. */
+.type-h2 { font: var(--font-weight-regular) var(--text-h2)/var(--leading-h2) var(--font-primary); letter-spacing: var(--tracking-snug); } /* Section titles. */
+.type-h3 { font: var(--font-weight-semibold) var(--text-h3)/var(--leading-h3) var(--font-ui); letter-spacing: var(--tracking-normal); } /* Card and dialog titles. */
+.type-body { font: var(--font-weight-regular) var(--text-body)/var(--leading-body) var(--font-ui); letter-spacing: var(--tracking-normal); } /* The default for paragraphs, UI copy and inputs. */
+.type-body-sm { font: var(--font-weight-regular) var(--text-body-sm)/var(--leading-body-sm) var(--font-ui); letter-spacing: var(--tracking-normal); } /* Dense tables, helper text, metadata. */
+.type-caption { font: var(--font-weight-medium) var(--text-caption)/var(--leading-caption) var(--font-ui); letter-spacing: var(--tracking-normal); } /* Timestamps and fine print. */
+.type-overline { font: var(--font-weight-semibold) var(--text-overline)/var(--leading-overline) var(--font-ui); letter-spacing: var(--tracking-wide); text-transform: uppercase; } /* Section labels, always uppercase. */
+.type-specialty { font: var(--font-weight-regular) var(--text-specialty)/var(--leading-specialty) var(--font-specialty); letter-spacing: var(--tracking-normal); } /* Titles only, on brand surfaces. */
+
+/* Numbers in tables, totals and counters */
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* Reduced motion: movement and scale become a plain fade. The press scale may stay. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --distance-sm: 0px; --distance-md: 0px; --scale-enter-sm: 1; --scale-enter-lg: 1; }
+}
+
+/* Add this class to <html> while switching theme, then remove it after the next frame. */
+.theme-switching, .theme-switching * { transition: none !important; }

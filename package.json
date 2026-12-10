@@ -1,0 +1,13 @@
+{
+  "name": "wks-design-system-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:preview": "ASSETS=cdn node build.mjs tokens dist-preview"
+  },
+  "dependencies": {
+    "@ui-sdk/web": "0.1.0-beta.25",
+    "lucide-static": "0.511.0"
+  }
+}
