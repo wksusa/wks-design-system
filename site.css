@@ -325,14 +325,32 @@ ui-field { display: flex; flex-direction: column; gap: var(--spacing-1-5); min-w
 
 
 .w-filterbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2); padding: var(--spacing-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
-.w-chip { display: inline-flex; align-items: stretch; height: 28px; border: 1px solid var(--color-border-control); border-radius: var(--radius-sm); background: var(--color-bg); font-size: var(--text-control-sm); overflow: hidden; }
-.w-chip > * { display: inline-flex; align-items: center; gap: var(--spacing-1-5); padding: 0 var(--spacing-2); border: 0; border-left: 1px solid var(--color-border); background: transparent; cursor: pointer; font-weight: var(--font-weight-medium); }
-.w-chip > :first-child { border-left: 0; }
+.w-chip { display: inline-flex; align-items: stretch; height: 28px; border: 1px solid var(--color-border-control); border-radius: var(--radius-sm); background: var(--color-bg); font-size: var(--text-control-sm); }
+/* A chip part is a bare button, or the trigger of a menu, select or date picker placed directly in the chip.
+   The wrappers take no box of their own, so every part lines up the same way. */
+.w-chip > :is(ui-menu, ui-select, ui-date-picker), .w-chip > * > :is(ui-menu-trigger, ui-select-trigger, ui-date-picker-trigger, ui-date-picker-input) { display: contents; }
+.w-chip > button, .w-chip > * > :is(ui-menu-trigger, ui-select-trigger, ui-date-picker-trigger) > button, .w-chip > ui-date-picker > ui-date-picker-input > input {
+  display: inline-flex; align-items: center; gap: var(--spacing-1-5); width: auto; min-width: 0; height: auto; min-height: 0; margin: 0; padding: 0 var(--spacing-2);
+  border: 0; border-left: 1px solid var(--color-border); border-radius: 0; background: transparent; box-shadow: none;
+  color: inherit; font: inherit; font-weight: var(--font-weight-medium); white-space: nowrap; cursor: pointer;
+}
+.w-chip > :first-child:is(button), .w-chip > :first-child > * > button { border-left: 0; border-radius: calc(var(--radius-sm) - 1px) 0 0 calc(var(--radius-sm) - 1px); }
+.w-chip > button:last-child { border-radius: 0 calc(var(--radius-sm) - 1px) calc(var(--radius-sm) - 1px) 0; }
+/* 16px so phones do not zoom when the date is typed. */
+.w-chip > ui-date-picker > ui-date-picker-input > input { width: 11ch; box-sizing: content-box; font-size: var(--text-body); font-weight: var(--font-weight-regular); cursor: text; }
+.w-chip > ui-date-picker > ui-date-picker-trigger > button { padding: 0 var(--spacing-1-5); }
+/* A long value list shortens with an ellipsis before the chip outgrows a phone. */
+.w-chip { max-width: 100%; min-width: 0; }
+.w-chip > ui-select > ui-select-trigger > button { flex: 0 1 auto; overflow: hidden; }
+.w-chip ui-select-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .w-chip .op { color: var(--color-text-muted); font-weight: var(--font-weight-regular); }
+/* The ring sits inside the part, so the chip never clips it. */
+:is(.w-chip > button, .w-chip > * > :is(ui-menu-trigger, ui-select-trigger, ui-date-picker-trigger) > button, .w-chip > ui-date-picker > ui-date-picker-input > input):focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: -2px; }
 .w-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-1); font-size: var(--text-body-sm); color: var(--color-text-muted); }
 .w-crumbs a, .w-crumbs [aria-current] { display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--spacing-1-5); border-radius: var(--radius-sm); text-decoration: none; }
 .w-crumbs a:hover { text-decoration: underline; color: var(--color-foreground); }
 .w-crumbs [aria-current] { color: var(--color-foreground); font-weight: var(--font-weight-medium); }
+.w-empty[hidden] { display: none; }
 .w-empty { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-2); padding: var(--spacing-8) var(--spacing-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); text-align: center; }
 .w-empty__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--color-secondary); margin-bottom: var(--spacing-2); }
 .w-empty b { font-weight: var(--font-weight-semibold); }
