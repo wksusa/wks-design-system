@@ -190,7 +190,10 @@
   --icon-size-xs: 0.75rem; --icon-size-sm: 0.875rem; --icon-size-md: 1rem; --icon-size-lg: 1.125rem; --icon-size-xl: 1.25rem;
 }
 
-/* Dark theme: the same names, new values. */
+/* Dark theme: the same names, new values.
+   Switch with data-color-scheme="dark" (or "light" to force light) on the html element.
+   The older data-theme attribute still works. With neither, the page follows the system setting. */
+[data-color-scheme="dark"],
 [data-theme="dark"] {
   color-scheme: dark;
   --color-foreground: var(--color-neutral-100);
@@ -253,7 +256,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-color-scheme="light"]):not([data-theme="light"]) {
     color-scheme: dark;
     --color-foreground: var(--color-neutral-100);
     --color-text-secondary: var(--color-neutral-300);

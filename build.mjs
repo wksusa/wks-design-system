@@ -30,6 +30,7 @@ function decls(text) {
 }
 const light = decls(block(':root {'));
 const dark = decls(block('[data-theme="dark"] {'));
+const VERSION = 'v1';
 
 const GROUPS = ['font-weight', 'shadow', 'z', 'color', 'font', 'text', 'leading', 'tracking', 'spacing', 'radius', 'breakpoint', 'container', 'duration', 'ease', 'scale', 'distance', 'icon'];
 const groupOf = (name) => GROUPS.find((g) => name === g || name.startsWith(g + '-'));
@@ -149,7 +150,7 @@ function dtcgValue(name, v) {
 const DTCG_TYPE = { color: 'color', font: 'fontFamily', 'font-weight': 'fontWeight', text: 'dimension', leading: 'number', tracking: 'number', spacing: 'dimension', radius: 'dimension', breakpoint: 'dimension', container: 'dimension', duration: 'duration', ease: 'cubicBezier', shadow: 'shadow', z: 'number', scale: 'number', distance: 'dimension', icon: 'dimension' };
 const GROUP_DESC = { tracking: 'Letter spacing in em.', leading: 'Unitless line height.', text: 'Font sizes.', spacing: 'Space and control heights.', scale: 'Transform scale for press and enter.', distance: 'Travel distance for motion.', icon: 'Icon sizes and stroke.', shadow: 'Layered elevation. Only these two presets. A surface with a shadow has no border.', z: 'Layer order (z-index).' };
 function dtcg(map, includeTypography) {
-  const out = { $description: `WKS design tokens. Generated from wks-tokens.css (${generated}). A token at group.name is the CSS custom property --group-name. Values may change.` };
+  const out = { $description: `WKS design tokens. Generated from the design system source (${generated}). A token at group.name is the CSS custom property --group-name. Values may change.` };
   for (const [name, d] of map) {
     const g = groupOf(name);
     out[g] ??= { $type: DTCG_TYPE[g], ...(GROUP_DESC[g] ? { $description: GROUP_DESC[g] } : {}) };
@@ -192,8 +193,9 @@ ${semGroups.map(([title, list]) => `## ${title}\n${mdTable(['Token', 'Light', 'D
 const styleLine = (s) => `${px(light.get('text-' + s.size).value)} / ${Math.round(px(light.get('text-' + s.size).value) * parseFloat(light.get('leading-' + s.size).value))}`;
 const fontName = (k) => light.get('font-' + k).value.split(',')[0].replace(/"/g, '');
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
+const FONT_BASE = (process.env.SITE_URL || 'https://design.wksusa.app').replace(/\/$/, '') + '/fonts';
 const fontsCss = [['Inter', 'inter-latin-wght-normal', '100 900'], ['Montserrat', 'montserrat-latin-wght-normal', '100 900'], ['JetBrains Mono', 'jetbrains-mono-latin-wght-normal', '100 800'], ['Playball', 'playball-latin-400-normal', '400']]
-  .map(([fam, file, w]) => `@font-face { font-family: "${fam}"; font-style: normal; font-weight: ${w}; font-display: swap; src: url("fonts/${file}.woff2") format("woff2"); }`).join('\n') + '\n';
+  .map(([fam, file, w]) => `@font-face { font-family: "${fam}"; font-style: normal; font-weight: ${w}; font-display: swap; src: url("${FONT_BASE}/${file}.woff2") format("woff2"); }`).join('\n') + '\n';
 const GFONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@300;400;600&family=Playball&family=JetBrains+Mono:wght@400;500&display=swap';
 const GFONTS_TAGS = `<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="${GFONTS}" rel="stylesheet">`;
 const FONT_FILES = ['inter-latin-wght-normal', 'montserrat-latin-wght-normal', 'jetbrains-mono-latin-wght-normal', 'playball-latin-400-normal'];
@@ -210,13 +212,14 @@ The tokens name four families and do not load them. Without this step the page f
 
 Pick one way:
 
-- **Google Fonts.** The quickest, and it works in Claude artifacts. Put these tags in the head, before the stylesheets:
+- **Google Fonts.** The quickest, and the one to use in a Claude artifact: the artifact sandbox allows fonts.googleapis.com and fonts.gstatic.com and blocks font files from every other site, this one included. Put these tags in the head, before the stylesheets:
 
 \`\`\`html
 ${GFONTS_TAGS}
 \`\`\`
 
-- **Self-hosted.** No request to another site. Copy [fonts.css](/fonts.css) and the four files it names into a \`fonts\` folder beside it, then link fonts.css first. The files are ${FONT_FILES.map((f) => `[${f}.woff2](/fonts/${f}.woff2)`).join(', ')}. They are variable fonts, so one file covers every weight.
+- **From this site.** For apps and pages outside the artifact sandbox. Link [fonts.css](/fonts.css) first, or paste its contents into your own CSS. It names the font files by absolute URL and this server allows cross-origin requests, so it works from any site. It does not work inside a Claude artifact.
+- **Self-hosted.** No request to another site. Copy fonts.css and the four files it names to your own server and change the URLs in it. The files are ${FONT_FILES.map((f) => `[${f}.woff2](/fonts/${f}.woff2)`).join(', ')}. They are variable fonts, so one file covers every weight.
 
 All four are under the SIL Open Font License, so they can ship with a product. Load only what a screen uses: most product screens need ${fontName('ui')} alone, plus ${fontName('primary')} where there is a page title. ${fontName('specialty')} is for brand surfaces only.
 `;
@@ -392,6 +395,7 @@ Only for projects with no component setup of their own. The sections below marke
 - Events are lowercase and do not bubble (\`valuechange\`, \`openchange\`, \`action\`). Listen on the component itself.
 - Never color a UI SDK part with \`--color-brand\`.
 - UI SDK is in beta. A release that renames a part can leave it unstyled, so do not float the version.
+- The official copy of UI SDK is the npm package, served by jsDelivr at ${CDN}/browser/. ${BASE}/ui/ is a mirror of the same version that this site runs on. Use the mirror only when jsDelivr is unreachable, and never from a Claude artifact, whose sandbox blocks scripts from this site.
 - These components need JavaScript. Where a page cannot run a script, use a native \`<select>\`, \`<input type="date">\` and \`<dialog>\` styled with the tokens, and say that you did.
 `;
 const compMd = (list) => list.map((c) => `## ${c.name}\n${c.note}\n\n${c.sdk ? `Built with UI SDK. Attributes and events: https://cdn.jsdelivr.net/npm/@ui-sdk/web@${UI_SDK}/docs/components/${c.sdk}.md\n\n` : ''}${c.rules.map((r) => `- ${r}`).join('\n')}\n\n### Markup\n\n\`\`\`html\n${pretty(DEMOS[c.id])}${EXTRA_MARKUP[c.id] ? '\n\n' + EXTRA_MARKUP[c.id]() : ''}\n\`\`\`\n${BEHAVIOR[c.id] ? `\nBehavior: ${BEHAVIOR[c.id]}\n` : ''}\nTokens: ${c.tokens.map((t) => `\`--${t}\``).join(', ')}`).join('\n\n');
@@ -452,13 +456,14 @@ First check what the project already has:
 When building WKS UI with no component setup:
 - Read ${BASE}/llms.txt first. It has the rules that matter most and links to every file.
 - Before building, read ${BASE}/components.md. It has every component's markup, states, rules and tokens in one file. Read patterns.md the same way when you need filters, breadcrumbs, empty states or file upload, and guidelines.md before you choose a radius, gap, control height or text style.
-- Fetch ${BASE}/tokens.css and ${BASE}/components.css and publish them as the page's own files, linked in that order, before UI SDK's web.css and the theme. If the page can only be a single HTML file, put their contents in a <style> tag instead. Don't link them from the site; artifact pages block outside stylesheets.
+- Fetch ${BASE}/tokens.css and ${BASE}/components.css and publish them as the page's own files, linked in that order, before UI SDK's web.css and the theme. If the page can only be a single HTML file, put their contents in a <style> tag instead. Don't link them from the site; the artifact sandbox blocks stylesheets from it.
 - For ${UI_SDK_PARTS}, use UI SDK web components (@ui-sdk/web, pinned to exactly ${UI_SDK}) with ${BASE}/ui-sdk-theme.css. Load ${CDN}/browser/web.js as a module script, publish ${CDN}/browser/web.css as one of the page's own files, and follow the "UI SDK with the WKS theme" section of components.md. Don't use UI SDK for anything else.
 - Style only with the tokens and the w-* classes. Use semantic tokens (--color-bg, --color-border), never raw hex values or primitives.
 - Ink (--color-primary) is for actions and selection. Brand red (--color-brand) is only for brand surfaces. Red on a control means danger.
-- Load the fonts, because the tokens only name them: add the Google Fonts tags from ${BASE}/typography.md to the head, or self-host with ${BASE}/fonts.css.
+- Load the fonts, because the tokens only name them. In an artifact, add the Google Fonts tags from ${BASE}/typography.md to the head; the artifact sandbox blocks font files from other sites, so fonts.css does not work there. Anywhere else, link ${BASE}/fonts.css.
+- In anything that keeps linking a file from the site after it is built (an app, a long-lived prototype), use the /${VERSION}/ path, such as ${BASE}/${VERSION}/tokens.css. Root paths are the latest version and can change with any deploy.
 - Name icons by role from ${BASE}/icons.json and inline them as SVG at a 1.5px rendered stroke.
-- Dark mode is data-theme="dark" on the html element. With no attribute the page follows the system setting.
+- Dark mode is data-color-scheme="dark" on the html element, and data-color-scheme="light" forces light. With no attribute the page follows the system setting. UI SDK components follow along. The older data-theme attribute still works.
 - Never redraw or recolor the WKS logo.
 - If something you need is not in components.md, build it from the tokens and guidelines.md and tell me you did.
 `;
@@ -567,12 +572,12 @@ const DATA = [
   ['tokens.css', 'CSS custom properties for light and dark, ready to import'],
   ['components.css', 'Styles for every component and pattern, token-only. Load after tokens.css'],
   ['ui-sdk-theme.css', `WKS theme for UI SDK web components ${UI_SDK}. Load after UI SDK's web.css. Only for projects with no component setup`],
-  ['fonts.css', 'Font faces for the four families, for self-hosting with the files in /fonts'],
+  ['fonts.css', 'Font faces for the four families, with absolute URLs to the files in /fonts. Not for Claude artifacts, which must use Google Fonts (see typography.md)'],
   ['icons.json', 'Icon role names mapped to the current library'],
 ];
 const llms = `# WKS Design System
 
-> The design system for WKS Restaurant Group products: tokens, icons, components and patterns, in light and dark. Values may change, so read them from the token files rather than copying them from memory. Every file here is generated from wks-tokens.css and wks-icons.json.
+> The design system for WKS Restaurant Group products: tokens, icons, components and patterns, in light and dark. Values may change, so read them from the token files rather than copying them from memory. Every file here comes from one build of the design system source, so the docs and the token files always agree.
 
 Which path to take:
 
@@ -586,12 +591,18 @@ The rules that matter most:
 - Red on a control means danger (\`--color-danger\`, ${resolve('color-danger')}).
 - Read guidelines.md before choosing a radius, gap, control height or text style.
 - Use semantic tokens (\`--color-bg\`, \`--color-border\`), not primitives (\`--color-neutral-200\`). Dark mode then works without extra code.
+- Dark mode is \`data-color-scheme="dark"\` on the html element, and \`"light"\` forces light. With no attribute the page follows the system setting. The older \`data-theme\` attribute still works.
 - Icons are named by role (\`delete\`, not \`trash-2\`). Look the role up in icons.json.
 - Surfaces on the page use \`--shadow-card\` and floating ones \`--shadow-elevated\`, with no border. Never a single drop shadow.
 - Load the fonts yourself, as typography.md shows. The tokens only name them. Text uses the \`.type-*\` classes. Layering uses the \`--z-*\` tokens.
 - Motion uses \`--ease-out\` or \`--ease-in-out\` with \`--duration-fast\`, \`-base\` or \`-slow\`. No overshoot.
 - Copy markup from components.md. Load tokens.css, components.css, UI SDK's web.css, then ui-sdk-theme.css.
 - A token at \`group.name\` in tokens.json is the CSS custom property \`--group-name\`.
+
+## Versions
+
+- Paths under /${VERSION}/, such as [/${VERSION}/tokens.css](/${VERSION}/tokens.css), only get compatible changes: values can be tuned and tokens, classes and components added, but nothing is renamed or removed. A breaking change ships as a new version folder and /${VERSION}/ stays up. Every file listed below also exists under /${VERSION}/. Use these paths in anything that keeps linking a file after it is built, such as an app or a long-lived prototype.
+- The same files at the root are the latest version and can change with any deploy. They are fine for reading the docs and for artifacts, which copy the CSS in when they are built. Today the root and /${VERSION}/ are identical.
 
 ## Tokens
 
@@ -774,4 +785,8 @@ if (!HOSTED_ASSETS) {
   fs.copyFileSync(path.join(here, 'node_modules/@ui-sdk/web/LICENSE'), path.join(OUT, 'ui/LICENSE'));
 }
 for (const [f, body] of Object.entries(FILES)) fs.writeFileSync(path.join(OUT, f), body);
+/* The same files under /v1/. Links between them stay inside the version; fonts and UI SDK stay at the root. */
+fs.mkdirSync(path.join(OUT, VERSION), { recursive: true });
+const inVersion = (s) => s.replace(new RegExp(SITE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '/(?=[\\w.-]+\\.(?:md|txt|json|css)\\b)', 'g'), `${SITE}/${VERSION}/`);
+for (const [f, body] of Object.entries(FILES)) fs.writeFileSync(path.join(OUT, VERSION, f), /\.(md|txt)$/.test(f) ? inVersion(body) : body);
 console.log(`Built ${Object.keys(FILES).length + 1} files to ${OUT}: ${tokenCount} tokens, ${Object.keys(iconMap.icons).length} icons, index.html ${size(html)}`);

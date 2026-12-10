@@ -26,9 +26,9 @@
 
   /* Theme */
   $('#theme').addEventListener('click', function () {
-    var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var dark = root.dataset.colorScheme ? root.dataset.colorScheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     root.classList.add('theme-switching');
-    root.dataset.theme = dark ? 'light' : 'dark';
+    root.dataset.colorScheme = dark ? 'light' : 'dark';
     requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('theme-switching'); }); });
   });
 
