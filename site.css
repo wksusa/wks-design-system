@@ -114,6 +114,7 @@ main { padding: var(--spacing-4) var(--spacing-4) var(--spacing-16); min-width: 
 @media (min-width: 768px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .tile { display: flex; flex-direction: column; background: var(--color-bg); box-shadow: var(--shadow-card); border-radius: var(--radius-lg); text-decoration: none; overflow: hidden; min-width: 0; transition: box-shadow var(--duration-fast) var(--ease-out); }
 .tile__preview { display: flex; flex-direction: column; justify-content: center; gap: var(--spacing-3); min-height: 132px; padding: var(--spacing-4); background: var(--color-surface); border-bottom: 1px solid var(--color-border); overflow: hidden; }
+.tile__preview > .w-chip { align-self: flex-start; }
 .tile__preview--code pre { white-space: pre-wrap; color: var(--color-text-secondary); line-height: 1.7; }
 .tile__body { display: flex; flex-direction: column; gap: var(--spacing-1); padding: var(--spacing-4); }
 .tile__body b { display: flex; align-items: center; justify-content: space-between; font: var(--font-weight-semibold) var(--text-title-sm)/var(--leading-h3) var(--font-ui); }
@@ -189,7 +190,7 @@ main { padding: var(--spacing-4) var(--spacing-4) var(--spacing-16); min-width: 
 .files li { border-top: 1px solid var(--color-border-subtle); }
 .files li:first-child { border-top: 0; }
 .files button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--spacing-3); width: 100%; padding: var(--spacing-2) var(--spacing-2); min-height: var(--spacing-control-lg); border: 0; border-radius: var(--radius-sm); background: transparent; text-align: left; cursor: pointer; }
-.files button[aria-pressed="true"] { background: var(--color-selected-bg); box-shadow: inset 2px 0 0 var(--color-primary); }
+.files button[aria-pressed="true"] { background: var(--color-selected-bg); }
 .files small { grid-column: 1; font-size: var(--text-caption); line-height: var(--leading-caption); color: var(--color-text-muted); }
 .files em { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; font-size: var(--text-caption); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
 .code { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--spacing-3); font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.6; overflow: auto; max-height: 440px; white-space: pre; tab-size: 2; }
@@ -307,7 +308,7 @@ textarea.w-input { height: auto; min-height: 80px; padding: var(--spacing-2) var
 .w-table td:first-child, .w-table th:first-child { width: 42px; padding-right: 0; }
 .w-table .num { text-align: right; font-variant-numeric: tabular-nums; }
 .w-table .name { font-weight: var(--font-weight-medium); max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
-.w-table tbody tr[aria-selected="true"] { background: var(--color-selected-bg); box-shadow: inset 2px 0 0 var(--color-primary); }
+.w-table tbody tr[aria-selected="true"] { background: var(--color-selected-bg); }
 .w-table__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2); padding: var(--spacing-2) var(--spacing-3); font-size: var(--text-caption); color: var(--color-text-muted); position: sticky; left: 0; }
 .w-danger-text { color: var(--color-danger); }
 
@@ -329,12 +330,12 @@ ui-field { display: flex; flex-direction: column; gap: var(--spacing-1-5); min-w
 /* A chip part is a bare button, or the trigger of a menu, select or date picker placed directly in the chip.
    The wrappers take no box of their own, so every part lines up the same way. */
 .w-chip > :is(ui-menu, ui-select, ui-date-picker), .w-chip > * > :is(ui-menu-trigger, ui-select-trigger, ui-date-picker-trigger, ui-date-picker-input) { display: contents; }
-.w-chip > button, .w-chip > * > :is(ui-menu-trigger, ui-select-trigger, ui-date-picker-trigger) > button, .w-chip > ui-date-picker > ui-date-picker-input > input {
+.w-chip > :is(button, span), .w-chip > * > :is(ui-menu-trigger, ui-select-trigger, ui-date-picker-trigger) > button, .w-chip > ui-date-picker > ui-date-picker-input > input {
   display: inline-flex; align-items: center; gap: var(--spacing-1-5); width: auto; min-width: 0; height: auto; min-height: 0; margin: 0; padding: 0 var(--spacing-2);
   border: 0; border-left: 1px solid var(--color-border); border-radius: 0; background: transparent; box-shadow: none;
   color: inherit; font: inherit; font-weight: var(--font-weight-medium); white-space: nowrap; cursor: pointer;
 }
-.w-chip > :first-child:is(button), .w-chip > :first-child > * > button { border-left: 0; border-radius: calc(var(--radius-sm) - 1px) 0 0 calc(var(--radius-sm) - 1px); }
+.w-chip > :first-child:is(button, span), .w-chip > :first-child > * > button { border-left: 0; border-radius: calc(var(--radius-sm) - 1px) 0 0 calc(var(--radius-sm) - 1px); }
 .w-chip > button:last-child { border-radius: 0 calc(var(--radius-sm) - 1px) calc(var(--radius-sm) - 1px) 0; }
 /* 16px so phones do not zoom when the date is typed. */
 .w-chip > ui-date-picker > ui-date-picker-input > input { width: 11ch; box-sizing: content-box; font-size: var(--text-body); font-weight: var(--font-weight-regular); cursor: text; }
